@@ -1,0 +1,9 @@
+<IfModule mod_headers.c>
+    # Autorise les scripts et connexions depuis le frontend local
+    Header set Content-Security-Policy "default-src 'self'; connect-src 'self' http://localhost:5173; script-src 'self' 'unsafe-eval' 'unsafe-inline' http://localhost:5173; style-src 'self' 'unsafe-inline';"
+    
+    # CORS headers
+    Header set Access-Control-Allow-Origin "http://localhost:5173"
+    Header set Access-Control-Allow-Methods "POST, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type"
+</IfModule>
